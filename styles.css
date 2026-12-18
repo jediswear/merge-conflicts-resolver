@@ -1,0 +1,36 @@
+/* Wider window than Obsidian's default modal */
+.conflict-diff-modal {
+  width: min(1000px, 90vw);
+}
+
+.conflict-diff-legend {
+  display: flex;
+  gap: 1em;
+  margin-bottom: 0.5em;
+  font-family: var(--font-monospace);
+}
+
+/* Scrollable diff area */
+.conflict-diff {
+  max-height: 60vh;
+  overflow: auto;
+  padding: 0.5em;
+  font-size: var(--font-smaller);
+}
+
+.cd-line {
+  white-space: pre-wrap; /* keep indentation, wrap long lines */
+}
+
+/* Obsidian theme colours, so it works in light and dark mode */
+.cd-added {
+  color: var(--color-green);
+  background: rgba(var(--color-green-rgb), 0.12);
+}
+.cd-removed {
+  color: var(--color-red);
+  background: rgba(var(--color-red-rgb), 0.12);
+}
+.cd-same {
+  color: var(--text-muted);
+}

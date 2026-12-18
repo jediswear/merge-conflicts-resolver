@@ -6,8 +6,10 @@ import diffSequences from "@jest/diff-sequences";
 //   { type: "removed", lines: [...] }  only in a (original)
 //   { type: "added",   lines: [...] }  only in b (conflicted)
 export function diffLines(a, b) {
-  const aLines = a.split("\n");
-  const bLines = b.split("\n");
+  // An empty file has no lines ("".split gives [""], one empty line)
+  const toLines = (text) => (text === "" ? [] : text.split("\n"));
+  const aLines = toLines(a);
+  const bLines = toLines(b);
   const parts = [];
 
   // How far we've consumed each file so far
