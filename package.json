@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
   },
   "scripts": {
     "build": "esbuild src/main.js --bundle --format=cjs --platform=browser --external:obsidian --outfile=main.js"
