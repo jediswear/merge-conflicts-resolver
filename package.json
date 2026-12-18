@@ -1,5 +1,11 @@
 {
   "name": "merge-conflicts-resolver",
   "version": "1.0.0",
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=cjs --platform=browser --external:obsidian --outfile=main.js"
+  }
 }
