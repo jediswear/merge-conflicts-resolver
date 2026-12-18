@@ -1,4 +1,5 @@
 import { Plugin, Notice, FuzzySuggestModal, TFile } from "obsidian";
+import { diffLines } from "./diff.js";
 
 // A file counts as conflicted if its name contains "conflicted" (any case)
 const isConflicted = (file) =>
@@ -47,8 +48,15 @@ export default class ConflictDiffPlugin extends Plugin {
           return;
         }
         new PickFileModal(this.app, files, "Pick a conflicted file", (file) =>
-          this.findOriginal(file, (original) => {
-            new Notice(`${original.path} ↔ ${file.path}`); // placeholder until step 6
+          this.findOriginal(file, async (original) => {
+            const parts = diffLines(
+              await this.app.vault.read(original),
+              await this.app.vault.read(file),
+            );
+            const count = (type) =>
+              parts.filter((p) => p.type === type).reduce((n, p) => n + p.lines.length, 0);
+            // placeholder until step 6
+            new Notice(`${original.path}: −${count("removed")} / +${count("added")} lines`);
           }),
         ).open();
       },

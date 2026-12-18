@@ -8,5 +8,8 @@
   },
   "scripts": {
     "build": "esbuild src/main.js --bundle --format=cjs --platform=browser --external:obsidian --outfile=main.js"
+  },
+  "dependencies": {
+    "@jest/diff-sequences": "^30.5.0"
   }
 }
