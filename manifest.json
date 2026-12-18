@@ -1,0 +1,9 @@
+{
+  "id": "conflict-diff",
+  "name": "Conflict Diff",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Compare files with 'conflicted' in their name against the original and resolve them.",
+  "author": "jediswear",
+  "isDesktopOnly": false
+}
