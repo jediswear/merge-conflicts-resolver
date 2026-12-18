@@ -20,21 +20,39 @@
   -webkit-user-select: text;
 }
 
+/* Row: line no | text */
 .cd-line {
-  white-space: pre-wrap; /* keep indentation, wrap long lines */
+  display: flex;
   min-height: 1lh; /* keep empty lines visible */
 }
 
+/* Line numbers: right-aligned gutter, not selectable */
+.cd-num {
+  flex: 0 0 3.5em;
+  padding-right: 0.75em;
+  text-align: right;
+  color: var(--text-faint);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cd-text {
+  flex: 1;
+  white-space: pre-wrap; /* keep indentation, wrap long lines */
+}
+
 /* Sign column: drawn by CSS, so selecting/copying gets only the note text */
-.cd-line::before {
+.cd-text::before {
   display: inline-block;
   width: 1.5em;
   user-select: none;
   -webkit-user-select: none;
 }
-.cd-removed::before { content: "−"; }
-.cd-added::before { content: "+"; }
-.cd-same::before { content: ""; }
+.cd-removed .cd-text::before,
+.conflict-diff-legend .cd-removed::before { content: "−"; }
+.cd-added .cd-text::before,
+.conflict-diff-legend .cd-added::before { content: "+"; }
+.cd-same .cd-text::before { content: ""; }
 
 /* Obsidian theme colours, so it works in light and dark mode */
 .cd-added {
