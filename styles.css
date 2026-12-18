@@ -16,11 +16,25 @@
   overflow: auto;
   padding: 0.5em;
   font-size: var(--font-smaller);
+  user-select: text; /* Obsidian disables selection in modals */
+  -webkit-user-select: text;
 }
 
 .cd-line {
   white-space: pre-wrap; /* keep indentation, wrap long lines */
+  min-height: 1lh; /* keep empty lines visible */
 }
+
+/* Sign column: drawn by CSS, so selecting/copying gets only the note text */
+.cd-line::before {
+  display: inline-block;
+  width: 1.5em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cd-removed::before { content: "−"; }
+.cd-added::before { content: "+"; }
+.cd-same::before { content: ""; }
 
 /* Obsidian theme colours, so it works in light and dark mode */
 .cd-added {
@@ -33,4 +47,9 @@
 }
 .cd-same {
   color: var(--text-muted);
+}
+
+/* Legend reuses .cd-added/.cd-removed signs: add a gap after them */
+.conflict-diff-legend span::before {
+  margin-right: 0.4em;
 }

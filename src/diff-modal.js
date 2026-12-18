@@ -22,8 +22,8 @@ export class DiffModal extends Modal {
 
     // Legend: which colour is which file
     const legend = contentEl.createDiv({ cls: "conflict-diff-legend" });
-    legend.createSpan({ cls: "cd-removed", text: `− ${this.original.path}` });
-    legend.createSpan({ cls: "cd-added", text: `+ ${this.conflicted.path}` });
+    legend.createSpan({ cls: "cd-removed", text: this.original.path });
+    legend.createSpan({ cls: "cd-added", text: this.conflicted.path });
 
     const parts = diffLines(originalText, conflictedText);
     if (parts.every((p) => p.type === "same")) {
@@ -31,12 +31,11 @@ export class DiffModal extends Modal {
       return;
     }
 
-    // One <div> per line, prefixed with −, + or a space
-    const sign = { removed: "−", added: "+", same: " " };
+    // One <div> per line; the −/+ sign is added by CSS (::before) so it isn't copied
     const pre = contentEl.createEl("pre", { cls: "conflict-diff" });
     for (const part of parts) {
       for (const line of part.lines) {
-        pre.createDiv({ cls: `cd-line cd-${part.type}`, text: `${sign[part.type]} ${line}` });
+        pre.createDiv({ cls: `cd-line cd-${part.type}`, text: line });
       }
     }
   }
