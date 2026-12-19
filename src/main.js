@@ -36,7 +36,7 @@ class PickFileModal extends FuzzySuggestModal {
   } // user pressed Enter / clicked
 }
 
-export default class ConflictDiffPlugin extends Plugin {
+export default class MergeConflictsResolverPlugin extends Plugin {
   onload() {
     this.addCommand({
       id: "find-conflicted",

@@ -1,6 +1,6 @@
 {
-  "id": "conflict-diff",
-  "name": "Conflict Diff",
+  "id": "merge-conflicts-resolver",
+  "name": "Merge Conflicts Resolver",
   "version": "1.0.0",
   "minAppVersion": "1.4.0",
   "description": "Compare files with 'conflicted' in their name against the original and resolve them.",
