@@ -1,7 +1,8 @@
-import { Modal } from "obsidian";
-import { diffLines } from "./diff.js";
+import { Modal, Notice } from "obsidian";
+import { diffLines, applyLine } from "./diff.js";
 
-// Window showing a line diff between the original and the conflicted file
+// Window showing a line diff between the original and the conflicted file.
+// Clicking a red/green line applies it to the original, then the diff is redrawn.
 export class DiffModal extends Modal {
   constructor(app, original, conflicted) {
     super(app);
@@ -11,14 +12,21 @@ export class DiffModal extends Modal {
 
   // Called by Obsidian when the window opens
   async onOpen() {
-    const { contentEl, modalEl, titleEl } = this;
-    modalEl.addClass("conflict-diff-modal"); // hook for styles.css (wider window)
-    titleEl.setText("Compare conflicted file");
+    this.modalEl.addClass("conflict-diff-modal"); // hook for styles.css (wider window)
+    this.titleEl.setText("Compare conflicted file");
+    await this.render();
+  }
+
+  // Reads both files, computes the diff and (re)draws the window content
+  async render() {
+    const { contentEl } = this;
+    const scrollTop = contentEl.querySelector(".conflict-diff")?.scrollTop ?? 0;
 
     const [originalText, conflictedText] = await Promise.all([
       this.app.vault.read(this.original),
       this.app.vault.read(this.conflicted),
     ]);
+    contentEl.empty();
 
     // Legend: which colour is which file
     const legend = contentEl.createDiv({ cls: "conflict-diff-legend" });
@@ -30,6 +38,11 @@ export class DiffModal extends Modal {
       contentEl.createEl("p", { text: "Files are identical." });
       return;
     }
+
+    contentEl.createEl("p", {
+      cls: "conflict-diff-hint",
+      text: "Click a red line to delete it from the original, a green line to add it to the original.",
+    });
 
     // One row per line: [line no] [text]
     // Numbers and the −/+ sign (CSS ::before) can't be selected, so copying gets only the text
@@ -45,11 +58,40 @@ export class DiffModal extends Modal {
         // all other lines their number in the original
         row.createSpan({ cls: "cd-num", text: String(part.type === "added" ? conflictedNo : originalNo) });
         row.createSpan({ cls: "cd-text", text: line });
+
+        if (part.type === "same") continue;
+        // Where the edit goes in the original (0-based):
+        //   removed: this line itself (originalNo already counts it)
+        //   added:   right after the original lines seen so far
+        const edit =
+          part.type === "removed"
+            ? { type: "removed", index: originalNo - 1 }
+            : { type: "added", index: originalNo, line };
+        row.addClass("cd-clickable");
+        row.addEventListener("click", () => this.apply(edit, originalText));
       }
     }
+    pre.scrollTop = scrollTop; // keep your place after redrawing
   }
 
-  // Called when the window closes: remove what onOpen created
+  // Writes one line change into the original, then redraws the diff
+  async apply(edit, diffedText) {
+    if (window.getSelection()?.toString()) return; // user was selecting text, not clicking
+
+    let changed = true;
+    await this.app.vault.process(this.original, (current) => {
+      // The file changed since the diff was drawn: positions may be wrong, so don't edit
+      if (current !== diffedText) {
+        changed = false;
+        return current;
+      }
+      return applyLine(current, edit);
+    });
+    if (!changed) new Notice("Original changed on disk. Diff refreshed, click again.");
+    await this.render();
+  }
+
+  // Called when the window closes: remove what render created
   onClose() {
     this.contentEl.empty();
   }

@@ -71,3 +71,18 @@
 .conflict-diff-legend span::before {
   margin-right: 0.4em;
 }
+
+.conflict-diff-hint {
+  color: var(--text-muted);
+  font-size: var(--font-smaller);
+  margin: 0 0 0.5em;
+}
+
+/* Red/green lines can be clicked to apply them to the original */
+.cd-clickable {
+  cursor: pointer;
+}
+.cd-clickable:hover {
+  outline: 1px solid var(--interactive-accent);
+  outline-offset: -1px;
+}

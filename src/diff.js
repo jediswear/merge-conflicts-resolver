@@ -1,13 +1,14 @@
 import diffSequences from "@jest/diff-sequences";
 
+// An empty file has no lines ("".split gives [""], one empty line)
+export const toLines = (text) => (text === "" ? [] : text.split("\n"));
+
 // Compares two texts line by line.
 // Returns a list of parts, in order:
 //   { type: "same",    lines: [...] }  in both files
 //   { type: "removed", lines: [...] }  only in a (original)
 //   { type: "added",   lines: [...] }  only in b (conflicted)
 export function diffLines(a, b) {
-  // An empty file has no lines ("".split gives [""], one empty line)
-  const toLines = (text) => (text === "" ? [] : text.split("\n"));
   const aLines = toLines(a);
   const bLines = toLines(b);
   const parts = [];
@@ -38,4 +39,14 @@ export function diffLines(a, b) {
 
   pushGap(aLines.length, bLines.length); // differences after the last common run
   return parts;
+}
+
+// Applies one clicked diff line to the original text and returns the new text.
+//   { type: "removed", index }        delete line `index` of the original
+//   { type: "added", index, line }    insert `line` before line `index` of the original
+export function applyLine(originalText, edit) {
+  const lines = toLines(originalText);
+  if (edit.type === "removed") lines.splice(edit.index, 1);
+  else lines.splice(edit.index, 0, edit.line);
+  return lines.join("\n");
 }
