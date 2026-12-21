@@ -1,13 +1,13 @@
-import { Plugin, Notice, FuzzySuggestModal, TFile } from "obsidian";
-import { DiffModal } from "./diff-modal.js";
+import { App, Plugin, Notice, FuzzySuggestModal, TAbstractFile, TFile } from "obsidian";
+import { DiffModal } from "./diff-modal";
 
 // A file counts as conflicted if its name contains "conflicted" (any case)
-const isConflicted = (file) =>
+const isConflicted = (file: TAbstractFile): file is TFile =>
   file instanceof TFile && /conflicted/i.test(file.name);
 
 // "Shopping (Laptop's conflicted copy 2026-12-18)" -> "Shopping.md"
 // Returns null if nothing could be stripped.
-function guessOriginalName(file) {
+function guessOriginalName(file: TFile): string | null {
   const base = file.basename // name without extension
     .replace(/\s*\([^)]*conflicted[^)]*\)/i, "") // remove "(... conflicted ...)"
     .replace(/[\s._-]*conflicted.*$/i, "") // or "Shopping conflicted 2", "Shopping.conflicted"
@@ -17,21 +17,24 @@ function guessOriginalName(file) {
 }
 
 // Searchable list of files; calls onPick with the chosen one
-class PickFileModal extends FuzzySuggestModal {
-  constructor(app, files, placeholder, onPick) {
+class PickFileModal extends FuzzySuggestModal<TFile> {
+  constructor(
+    app: App,
+    private files: TFile[],
+    placeholder: string,
+    private onPick: (file: TFile) => void,
+  ) {
     super(app);
-    this.files = files;
-    this.onPick = onPick;
     this.setPlaceholder(placeholder);
   }
 
-  getItems() {
+  getItems(): TFile[] {
     return this.files;
   } // what to show
-  getItemText(file) {
+  getItemText(file: TFile): string {
     return file.path;
   } // text used for display + fuzzy search
-  onChooseItem(file) {
+  onChooseItem(file: TFile) {
     this.onPick(file);
   } // user pressed Enter / clicked
 }
@@ -57,13 +60,16 @@ export default class MergeConflictsResolverPlugin extends Plugin {
   }
 
   // Finds the original next to the conflicted file; asks the user if it can't.
-  findOriginal(conflicted, onFound) {
+  findOriginal(conflicted: TFile, onFound: (original: TFile) => void) {
     const name = guessOriginalName(conflicted);
     if (name) {
-      const folder = conflicted.parent.path; // "/" for the vault root
+      const folder = conflicted.parent?.path ?? "/"; // "/" for the vault root
       const path = folder === "/" ? name : `${folder}/${name}`;
       const original = this.app.vault.getAbstractFileByPath(path);
-      if (original instanceof TFile) return onFound(original);
+      if (original instanceof TFile) {
+        onFound(original);
+        return;
+      }
     }
 
     const candidates = this.app.vault.getFiles().filter((f) => !isConflicted(f));

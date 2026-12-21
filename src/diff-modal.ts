@@ -1,13 +1,15 @@
-import { Modal, Notice } from "obsidian";
-import { diffLines, applyLine } from "./diff.js";
+import { App, Modal, Notice, TFile } from "obsidian";
+import { diffLines, applyLine, type Edit } from "./diff";
 
 // Window showing a line diff between the original and the conflicted file.
 // Clicking a red/green line applies it to the original, then the diff is redrawn.
 export class DiffModal extends Modal {
-  constructor(app, original, conflicted) {
+  constructor(
+    app: App,
+    private original: TFile,
+    private conflicted: TFile,
+  ) {
     super(app);
-    this.original = original;
-    this.conflicted = conflicted;
   }
 
   // Called by Obsidian when the window opens
@@ -63,7 +65,7 @@ export class DiffModal extends Modal {
         // Where the edit goes in the original (0-based):
         //   removed: this line itself (originalNo already counts it)
         //   added:   right after the original lines seen so far
-        const edit =
+        const edit: Edit =
           part.type === "removed"
             ? { type: "removed", index: originalNo - 1 }
             : { type: "added", index: originalNo, line };
@@ -75,7 +77,7 @@ export class DiffModal extends Modal {
   }
 
   // Writes one line change into the original, then redraws the diff
-  async apply(edit, diffedText) {
+  async apply(edit: Edit, diffedText: string) {
     if (window.getSelection()?.toString()) return; // user was selecting text, not clicking
 
     let changed = true;
