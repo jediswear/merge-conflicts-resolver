@@ -1,22 +1,15 @@
-import { App, Plugin, Notice, FuzzySuggestModal, TAbstractFile, TFile } from "obsidian";
-import { DiffModal } from "./diff-modal";
+import { App, Plugin, Notice, FuzzySuggestModal, TFile } from "obsidian";
+import DiffModal from "./diff-modal";
+import en from "./translations/en.json";
+import { complement, pipe, prop } from "ramda";
 
-// A file counts as conflicted if its name contains "conflicted" (any case)
-const isConflicted = (file: TAbstractFile): file is TFile =>
-  file instanceof TFile && /conflicted/i.test(file.name);
+const isConflicted = (name: string) => /\([^)]*conflicted[^)]*\)/i.test(name);
 
 // "Shopping (Laptop's conflicted copy 2026-12-18)" -> "Shopping.md"
-// Returns null if nothing could be stripped.
-function guessOriginalName(file: TFile): string | null {
-  const base = file.basename // name without extension
-    .replace(/\s*\([^)]*conflicted[^)]*\)/i, "") // remove "(... conflicted ...)"
-    .replace(/[\s._-]*conflicted.*$/i, "") // or "Shopping conflicted 2", "Shopping.conflicted"
-    .trim();
-  if (!base || base === file.basename) return null;
-  return `${base}.${file.extension}`;
+function guessOriginalName(file: TFile): string {
+  return file.name.replace(/\s*\([^)]*conflicted[^)]*\)/i, "");
 }
 
-// Searchable list of files; calls onPick with the chosen one
 class PickFileModal extends FuzzySuggestModal<TFile> {
   constructor(
     app: App,
@@ -30,49 +23,52 @@ class PickFileModal extends FuzzySuggestModal<TFile> {
 
   getItems(): TFile[] {
     return this.files;
-  } // what to show
+  }
   getItemText(file: TFile): string {
     return file.path;
-  } // text used for display + fuzzy search
+  }
   onChooseItem(file: TFile) {
     this.onPick(file);
-  } // user pressed Enter / clicked
+  }
 }
 
-export default class MergeConflictsResolverPlugin extends Plugin {
+class MergeConflictsResolverPlugin extends Plugin {
   onload() {
     this.addCommand({
       id: "find-conflicted",
-      name: "Find conflicted files",
+      name: en.findConflictedFiles,
       callback: () => {
-        const files = this.app.vault.getFiles().filter(isConflicted);
-        if (files.length === 0) {
-          new Notice("No conflicted files found");
+        const conflictedFiles = this.app.vault.getFiles().filter(pipe(prop("name"), isConflicted));
+
+        if (conflictedFiles.length === 0) {
+          new Notice(en.noConflictedFiles);
           return;
         }
-        new PickFileModal(this.app, files, "Pick a conflicted file", (file) =>
-          this.findOriginal(file, (original) =>
-            new DiffModal(this.app, original, file).open(),
-          ),
+
+        new PickFileModal(this.app, conflictedFiles, en.pickConflictedFile, (file) =>
+          this.findOriginal(file, (original) => new DiffModal(this.app, original, file).open()),
         ).open();
       },
     });
   }
 
-  // Finds the original next to the conflicted file; asks the user if it can't.
+  // finds the original next to the conflicted file; asks the user if it can't.
   findOriginal(conflicted: TFile, onFound: (original: TFile) => void) {
     const name = guessOriginalName(conflicted);
-    if (name) {
-      const folder = conflicted.parent?.path ?? "/"; // "/" for the vault root
-      const path = folder === "/" ? name : `${folder}/${name}`;
-      const original = this.app.vault.getAbstractFileByPath(path);
-      if (original instanceof TFile) {
-        onFound(original);
-        return;
-      }
+    const path = conflicted.path.slice(0, -conflicted.name.length) + name;
+    const original = this.app.vault.getAbstractFileByPath(path);
+
+    if (original instanceof TFile) {
+      onFound(original);
+      return;
     }
 
-    const candidates = this.app.vault.getFiles().filter((f) => !isConflicted(f));
-    new PickFileModal(this.app, candidates, "Original not found: pick it", onFound).open();
+    const candidates = this.app.vault
+      .getFiles()
+      .filter(pipe(prop("name"), complement(isConflicted)));
+
+    new PickFileModal(this.app, candidates, en.pickOriginal, onFound).open();
   }
 }
+
+export default MergeConflictsResolverPlugin;

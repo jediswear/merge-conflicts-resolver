@@ -1,0 +1,9 @@
+{
+  "findConflictedFiles": "Find conflicted files",
+  "noConflictedFiles": "No conflicted files found",
+  "pickConflictedFile": "Pick a conflicted file",
+  "pickOriginal": "Original not found: pick it",
+  "compareTitle": "Compare conflicted file",
+  "filesIdentical": "Files are identical.",
+  "diffHint": "Click a red line to delete it from the original, a green line to add it to the original."
+}

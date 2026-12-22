@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "devDependencies": {
+    "@types/ramda": "^0.32.0",
     "esbuild": "^0.28.2",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
@@ -15,7 +16,8 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@jest/diff-sequences": "^30.5.0"
+    "@jest/diff-sequences": "^30.5.0",
+    "ramda": "^0.32.0"
   },
   "lint-staged": {
     "*.{ts,js,json,css,md}": "prettier --write"
