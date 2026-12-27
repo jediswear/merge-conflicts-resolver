@@ -1,9 +1,9 @@
 {
-  "id": "merge-conflicts-resolver",
-  "name": "Merge Conflicts Resolver",
+  "id": "peaceful",
+  "name": "Peaceful",
   "version": "1.0.0",
   "minAppVersion": "1.4.0",
-  "description": "Compare files with 'conflicted' in their name against the original and resolve them.",
+  "description": "Resolve merge conflicts line by line.",
   "author": "jediswear",
   "isDesktopOnly": false
 }

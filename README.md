@@ -1,4 +1,4 @@
-# Merge Conflicts Resolver
+# Peaceful
 
 An [Obsidian](https://obsidian.md) plugin for cleaning up the "conflicted copy" files that sync tools leave in your vault. It shows the conflicted copy and the original as a line diff, and you click the lines you want to change.
 
@@ -34,11 +34,11 @@ pnpm build
 Copy it into your vault:
 
 ```sh
-mkdir -p <vault>/.obsidian/plugins/merge-conflicts-resolver
-cp main.js manifest.json styles.css <vault>/.obsidian/plugins/merge-conflicts-resolver/
+mkdir -p <vault>/.obsidian/plugins/peaceful
+cp main.js manifest.json styles.css <vault>/.obsidian/plugins/peaceful/
 ```
 
-Then enable **Merge Conflicts Resolver** in Settings → Community plugins. Requires Obsidian 1.4.0 or later.
+Then enable **Peaceful** in Settings → Community plugins. Requires Obsidian 1.4.0 or later.
 
 ## Development
 

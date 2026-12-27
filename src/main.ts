@@ -32,7 +32,7 @@ class PickFileModal extends FuzzySuggestModal<TFile> {
   }
 }
 
-class MergeConflictsResolverPlugin extends Plugin {
+class PeacefulPlugin extends Plugin {
   onload() {
     this.addCommand({
       id: "find-conflicted",
@@ -71,4 +71,4 @@ class MergeConflictsResolverPlugin extends Plugin {
   }
 }
 
-export default MergeConflictsResolverPlugin;
+export default PeacefulPlugin;
