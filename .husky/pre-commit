@@ -1,2 +1,2 @@
-npx lint-staged
-npx tsc --noEmit
+lint-staged
+tsc --noEmit

@@ -2,6 +2,7 @@
   "name": "merge-conflicts-resolver",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@12.26.0",
   "devDependencies": {
     "@types/ramda": "^0.32.0",
     "esbuild": "^0.28.2",

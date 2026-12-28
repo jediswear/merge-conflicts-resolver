@@ -27,8 +27,8 @@ The plugin finds files with "conflicted" in brackets in their name, such as `Sho
 Build the plugin from this folder:
 
 ```sh
-npm install
-npm run build
+pnpm install
+pnpm build
 ```
 
 Copy it into your vault:
@@ -42,4 +42,4 @@ Then enable **Merge Conflicts Resolver** in Settings → Community plugins. Requ
 
 ## Development
 
-`npm run build` type-checks the code and bundles `src/main.ts` into `main.js`. Copy the files again and reload Obsidian to see your changes.
+`pnpm build` type-checks the code and bundles `src/main.ts` into `main.js`. Copy the files again and reload Obsidian to see your changes.
