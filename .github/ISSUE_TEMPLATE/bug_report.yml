@@ -1,0 +1,37 @@
+name: Bug report
+description: Report something that isn't working correctly
+labels: bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thanks for filing an issue!**
+        Before submitting, try to provide as much detail as possible to ensure that the issue can be reproduced accurately and fixed.
+
+        If possible, ensure your issue doesn't appear without Peaceful.
+
+  - type: textarea
+    attributes:
+      label: Details
+      description: Information about the bug.
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Detail exactly how your issue can be reproduced.
+  - type: dropdown
+    attributes:
+      description: What operating systems you have experienced this issue on.
+      multiple: true
+      label: Operating systems
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - iOS
+        - Android
+  - type: checkboxes
+    attributes:
+      label: Checklist
+      options:
+        - label: I updated to the latest version of the plugin.
+          required: true
