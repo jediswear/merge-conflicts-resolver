@@ -1,6 +1,6 @@
 {
   "name": "peaceful",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "packageManager": "pnpm@12.26.0",
   "devDependencies": {
     "commit-and-tag-version": "^13.6.3",

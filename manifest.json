@@ -1,7 +1,7 @@
 {
   "id": "peaceful",
   "name": "Peaceful",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "minAppVersion": "1.4.0",
   "description": "Resolve merge conflicts line by line.",
   "author": "jediswear",
