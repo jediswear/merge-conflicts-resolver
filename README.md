@@ -3,6 +3,8 @@
 An [Obsidian](https://obsidian.md) plugin for cleaning up the "conflicted copy" files that sync tools leave in your vault. It shows the conflicted copy and the original as a line diff, and you click the lines you want to change.
 
 ## Usage
+<img width="1704" height="1080" alt="screenrecording-2026-12-28_15-17-30-1080p" src="https://github.com/user-attachments/assets/4aad5a93-e4b0-4bfe-84c2-c981b9ac58df" />
+
 
 1. Open the command palette (`Ctrl/Cmd+P`) and run **Find conflicted files**.
 2. Pick a conflicted file. The original is found automatically if it is in the same folder; otherwise you are asked to pick it.
