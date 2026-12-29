@@ -4,20 +4,27 @@
   "packageManager": "pnpm@12.26.0",
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "obsidian": "^1.16.0",
     "prettier": "^3.10.3",
-    "typescript": "^7.1.2"
+    "typescript": "~6.0.3"
   },
   "scripts": {
     "build": "tsc --noEmit && esbuild src/main.ts --bundle --format=cjs --platform=browser --external:obsidian --outfile=main.js",
-    "prepare": "husky"
+    "prepare": "husky",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@jest/diff-sequences": "^30.5.0"
   },
   "lint-staged": {
-    "*.{ts,js,json,css,md}": "prettier --write"
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": "prettier --write"
   }
 }
