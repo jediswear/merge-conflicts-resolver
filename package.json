@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "packageManager": "pnpm@12.26.0",
   "devDependencies": {
+    "commit-and-tag-version": "^13.6.3",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-plugin-obsidianmd": "^0.6.0",
@@ -15,7 +16,8 @@
   "scripts": {
     "build": "tsc --noEmit && esbuild src/main.ts --bundle --format=cjs --platform=browser --external:obsidian --outfile=main.js",
     "prepare": "husky",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "release": "commit-and-tag-version"
   },
   "dependencies": {
     "@jest/diff-sequences": "^30.5.0"
