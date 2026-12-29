@@ -1,4 +1,4 @@
-import { App, Modal, TFile } from "obsidian";
+import { App, Modal, Notice, TFile } from "obsidian";
 import applyEdit, { Edit } from "./utils/apply-edit";
 import diffLines, { DiffPart } from "./utils/diff";
 import en from "./translations/en.json";
@@ -79,7 +79,11 @@ class DiffModal extends Modal {
             ? { type: "remove", index: originalNo - 1 }
             : { type: "add", index: originalNo, line };
         row.addClass("cd-clickable");
-        row.addEventListener("click", () => this.apply(edit));
+        row.addEventListener("click", () => {
+          this.apply(edit).catch((_) => {
+            new Notice(en.applyFailed);
+          });
+        });
       }
     }
 
