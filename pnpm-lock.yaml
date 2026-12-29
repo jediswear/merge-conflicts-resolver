@@ -188,13 +188,7 @@ importers:
       '@jest/diff-sequences':
         specifier: ^30.5.0
         version: 30.5.0
-      ramda:
-        specifier: ^0.32.0
-        version: 0.32.0
     devDependencies:
-      '@types/ramda':
-        specifier: ^0.32.0
-        version: 0.32.0
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -391,9 +385,6 @@ packages:
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
-  '@types/ramda@0.32.0':
-    resolution: {integrity: sha512-eTRIFYUxjVvZimlPNpXzXc3j4tnSYc7lBsD7X3zwtRvJML3qXclM4+m8vvmAZAHhBASKPmZAp6qu2C/DwJpBGQ==}
-
   '@types/tern@0.23.9':
     resolution: {integrity: sha512-ypzHFE/wBzh+BlH6rrBgS5I/Z7RD21pGhZ2rltb/+ZrVM1awdZwjx7hE5XfuYgHWk9uvV5HLZN3SloevCAp3Bw==}
 
@@ -559,9 +550,6 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
-  ramda@0.32.0:
-    resolution: {integrity: sha512-GQWAHhxhxWBWA8oIBr1XahFVjQ9Fic6MK9ikijfd4TZHfE2+urfk+irVlR5VOn48uwMgM+loRRBJd6Yjsbc0zQ==}
-
   string-argv@0.4.0:
     resolution: {integrity: sha512-UOtaksJ3SK3KLHba2i9I27fvuZNfBlImDP5wKsCOxCDMRDNxlipCe8rmnUAaDpqlQ93upnA0SzF2pjWhttozSA==}
     engines: {node: '>=16.20.0'}
@@ -572,12 +560,6 @@ packages:
   tinyexec@1.6.0:
     resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
     engines: {node: '>=18'}
-
-  ts-toolbelt@9.6.0:
-    resolution: {integrity: sha512-nsZd8ZeNUzukXPlJmTBwUAuABDe/9qtVDelJeT/qW0ow3ZS3BsQJtNkan1802aM9Uf68/Y8ljw86Hu0h5IUW3w==}
-
-  types-ramda@0.32.0:
-    resolution: {integrity: sha512-iZtriSUdsDqOlip/wUaDNcoiskbVf5RdcqLNpQdUcOM1JKFClochCvPZCDjn/cc9HzoBzi4DEB4iPr1PbrhN1w==}
 
   typescript@7.1.2:
     resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
@@ -692,10 +674,6 @@ snapshots:
       '@types/tern': 0.23.9
 
   '@types/estree@1.0.11': {}
-
-  '@types/ramda@0.32.0':
-    dependencies:
-      types-ramda: 0.32.0
 
   '@types/tern@0.23.9':
     dependencies:
@@ -818,19 +796,11 @@ snapshots:
 
   prettier@3.10.3: {}
 
-  ramda@0.32.0: {}
-
   string-argv@0.4.0: {}
 
   style-mod@4.1.5: {}
 
   tinyexec@1.6.0: {}
-
-  ts-toolbelt@9.6.0: {}
-
-  types-ramda@0.32.0:
-    dependencies:
-      ts-toolbelt: 9.6.0
 
   typescript@7.1.2:
     optionalDependencies:

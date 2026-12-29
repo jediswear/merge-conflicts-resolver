@@ -1,7 +1,6 @@
 import { App, Plugin, Notice, FuzzySuggestModal, TFile } from "obsidian";
 import DiffModal from "./diff-modal";
 import en from "./translations/en.json";
-import { complement, pipe, prop } from "ramda";
 
 const isConflicted = (name: string) => /\([^)]*conflicted[^)]*\)/i.test(name);
 
@@ -38,7 +37,7 @@ class PeacefulPlugin extends Plugin {
       id: "find-conflicted",
       name: en.findConflictedFiles,
       callback: () => {
-        const conflictedFiles = this.app.vault.getFiles().filter(pipe(prop("name"), isConflicted));
+        const conflictedFiles = this.app.vault.getFiles().filter((file) => isConflicted(file.name));
 
         if (conflictedFiles.length === 0) {
           new Notice(en.noConflictedFiles);
@@ -63,9 +62,7 @@ class PeacefulPlugin extends Plugin {
       return;
     }
 
-    const candidates = this.app.vault
-      .getFiles()
-      .filter(pipe(prop("name"), complement(isConflicted)));
+    const candidates = this.app.vault.getFiles().filter((file) => !isConflicted(file.name));
 
     new PickFileModal(this.app, candidates, en.pickOriginal, onFound).open();
   }
