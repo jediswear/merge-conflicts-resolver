@@ -1,12 +1,12 @@
 # Peaceful
 
-An [Obsidian](https://obsidian.md) plugin for cleaning up the "conflicted copy" files that sync tools leave in your vault. It shows the conflicted copy and the original as a line diff, and you click the lines you want to change.
+Resolve [Obsidian Sync](https://obsidian.md/sync) conflicts line by line. Peaceful finds conflicted copies in your vault, such as `Shopping (Conflicted copy Laptop 202612181430).md`, and compares each one with the original. Click a line to add or delete it.
 
-Peaceful finds files with "conflicted" in parentheses in their name, left by the [Obsidian Sync](https://obsidian.md/sync), e.g. `Shopping (Conflicted copy Laptop 202612181430).md`.
+## Demo
+
+![Resolving a conflicted copy line by line in Peaceful](https://github.com/user-attachments/assets/4aad5a93-e4b0-4bfe-84c2-c981b9ac58df)
 
 ## How to use
-
-<img width="1704" height="1080" alt="Resolving a conflicted copy line by line in Peaceful" src="https://github.com/user-attachments/assets/4aad5a93-e4b0-4bfe-84c2-c981b9ac58df" />
 
 1. Open the command palette (`Ctrl/Cmd+P`) and run **Find conflicted files**.
 2. Pick a conflicted file. The original is found automatically if it is in the same folder; otherwise you are asked to pick it.
